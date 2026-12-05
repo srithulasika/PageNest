@@ -17,11 +17,47 @@
 
         <ul>
             <li><a href="../index.html">Home</a></li>
-            <li><a href="explore.html">Explore Books</a></li>
+            <li><a href="explore.html" class="active">Explore Books</a></li>
             <li><a href="reading-list.html">My Reading List</a></li>
         </ul>
     </nav>
 </header>
+
+
+
+<main>
+    <section class="explore-section">
+
+        <div class="explore-hero">
+            <span class="explore-label">YOUR NEXT CHAPTER STARTS HERE</span>
+
+            <h1>Find Your Next Favourite Book</h1>
+
+            <p>
+                Explore fascinating stories, discover new authors,
+                and find books that inspire your imagination.
+            </p>
+        </div>
+
+        <div class="explore-content">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Explore Our Collection</h2>
+                    <p>Discover stories worth reading.</p>
+                </div>
+            </div>
+
+            <p id="loading">Loading books...</p>
+
+            <p id="error-message"></p>
+
+            <div class="book-grid" id="book-list"></div>
+
+        </div>
+
+    </section>
+</main>
 
 
 <!--Footer-->
@@ -32,6 +68,9 @@
     <p>Discover books. Organise your reading journey.</p>
 </footer>
 
+<!--Script.js-->
+<script src="../js/api.js"></script>
+<script src="../js/books.js"></script>
 
 </body>
 </html>

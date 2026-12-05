@@ -1,5 +1,11 @@
-/* Tablet Responsive Styles */
+
+/* ========================================
+   TABLET RESPONSIVE STYLES
+======================================== */
+
 @media (max-width: 768px) {
+
+    /* Navbar */
 
     header {
         padding: 15px 4%;
@@ -13,59 +19,165 @@
         font-size: 14px;
     }
 
-    .hero h1 {
-        font-size: 34px;
-    }
+    /* Shared Book Grid */
 
     .book-grid {
         grid-template-columns: repeat(2, 1fr);
     }
+
+    /* Home Page Hero */
+
+    .home-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        padding: 50px 6%;
+    }
+
+    .home-hero-content {
+        margin: 0 auto;
+    }
+
+    .home-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .home-hero h1 {
+        font-size: 38px;
+    }
+
+    .hero-note {
+        justify-content: center;
+    }
+
+    .home-hero-visual {
+        min-height: 290px;
+    }
+
+    /* Home Features */
+
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .home-features {
+        padding: 55px 5%;
+    }
+
+    /* Explore Page */
+
+    .explore-section {
+        padding: 35px 5%;
+    }
+
+    .explore-hero {
+        padding: 40px 20px;
+    }
+
+    .explore-hero h1 {
+        font-size: 30px;
+    }
 }
 
-/* Mobile Responsive Styles */
+/* ========================================
+   MOBILE RESPONSIVE STYLES
+======================================== */
+
 @media (max-width: 480px) {
 
+    /* Navbar */
+
     header {
-        padding: 15px 4%;
+        padding: 12px 10px;
     }
 
     nav {
         flex-direction: column;
-        gap: 15px;
-    }
-
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
         gap: 12px;
     }
 
+    nav ul {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        justify-content: center;
+        align-items: center;
+        gap: 4px;
+        width: 100%;
+    }
+
     nav ul li a {
-        font-size: 13px;
+        font-size: 12px;
+        padding: 8px 9px;
+        white-space: nowrap;
     }
 
-    .hero {
-        min-height: 350px;
-        padding: 40px 15px;
-    }
-
-    .hero h1 {
-        font-size: 28px;
-    }
-
-    .hero p {
-        font-size: 15px;
-    }
-
-    .featured-books {
-        padding: 40px 5%;
-    }
-
-    .section-heading h2 {
-        font-size: 26px;
-    }
+    /* Shared Book Grid */
 
     .book-grid {
         grid-template-columns: 1fr;
+    }
+
+    /* Home Page Hero */
+
+    .home-hero {
+        padding: 45px 6%;
+        gap: 20px;
+    }
+
+    .home-hero h1 {
+        font-size: 32px;
+    }
+
+    .home-hero-content > p {
+        font-size: 14px;
+    }
+
+    .home-hero-visual {
+        min-height: 260px;
+    }
+
+    .book-decoration {
+        width: 145px;
+        height: 210px;
+    }
+
+    .book-decoration strong {
+        font-size: 20px;
+    }
+
+    /* Home Features */
+
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .home-features .section-heading h2 {
+        font-size: 26px;
+    }
+
+    /* Home Call to Action */
+
+    .home-cta {
+        margin: 10px 5% 45px;
+        padding: 40px 20px;
+    }
+
+    .home-cta h2 {
+        font-size: 24px;
+    }
+
+    /* Explore Page */
+
+    .explore-hero h1 {
+        font-size: 25px;
+    }
+
+    .explore-hero p {
+        font-size: 14px;
+    }
+
+    .explore-content .section-heading h2 {
+        font-size: 23px;
     }
 }
