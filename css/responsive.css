@@ -1,0 +1,71 @@
+/* Tablet Responsive Styles */
+@media (max-width: 768px) {
+
+    header {
+        padding: 15px 4%;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav ul li a {
+        font-size: 14px;
+    }
+
+    .hero h1 {
+        font-size: 34px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile Responsive Styles */
+@media (max-width: 480px) {
+
+    header {
+        padding: 15px 4%;
+    }
+
+    nav {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+    }
+
+    nav ul li a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 350px;
+        padding: 40px 15px;
+    }
+
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+    .featured-books {
+        padding: 40px 5%;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .book-grid {
+        grid-template-columns: 1fr;
+    }
+}
