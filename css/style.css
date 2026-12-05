@@ -2,7 +2,7 @@
 :root {
     --primary-color: #3D5A80;
     --secondary-color: #98B4C7;
-    --background-color: #F4F7FA;
+   --background-color: #EAF2F8;
     --text-color: #1B263B;
     --white-color: #FFFFFF;
 }
@@ -86,4 +86,81 @@ footer {
 footer p {
     margin: 5px 0;
     font-size: 14px;
+}
+
+
+/* Hero Section */
+.hero {
+    min-height: 450px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 60px 20px;
+    background: linear-gradient(
+        135deg,
+        var(--primary-color),
+        var(--secondary-color)
+    );
+    color: var(--white-color);
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+
+/* Primary Button */
+.btn-primary {
+    display: inline-block;
+    background-color: var(--white-color);
+    color: var(--primary-color);
+    padding: 12px 28px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: var(--text-color);
+    color: var(--white-color);
+    transform: translateY(-3px);
+}
+
+
+/* Featured Books Section */
+.featured-books {
+    padding: 60px 8%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-heading p {
+    font-size: 16px;
+    color: #64748b;
+}
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
 }
