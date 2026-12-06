@@ -1,76 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="../css/style.css">
-    <link rel="stylesheet" href="../css/responsive.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="../css/style.css" />
+    <link rel="stylesheet" href="../css/responsive.css" />
     <title>Explore Books | PageNest</title>
-</head>
-<body>
-    
+  </head>
+  <body>
     <!--Header-->
 
-<header>
-    <nav>
+    <header>
+      <nav>
         <a href="../index.html" class="logo">PageNest</a>
 
         <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="explore.html" class="active">Explore Books</a></li>
-            <li><a href="reading-list.html">My Reading List</a></li>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="explore.html" class="active">Explore Books</a></li>
+          <li><a href="reading-list.html">My Reading List</a></li>
         </ul>
-    </nav>
-</header>
+      </nav>
+    </header>
 
-
-
-<main>
-    <section class="explore-section">
-
+    <main>
+      <section class="explore-section">
         <div class="explore-hero">
-            <span class="explore-label">YOUR NEXT CHAPTER STARTS HERE</span>
+          <span class="explore-label">YOUR NEXT CHAPTER STARTS HERE</span>
 
-            <h1>Find Your Next Favourite Book</h1>
+          <h1>Find Your Next Favourite Book</h1>
 
-            <p>
-                Explore fascinating stories, discover new authors,
-                and find books that inspire your imagination.
-            </p>
+          <p>
+            Explore fascinating stories, discover new authors, and find books
+            that inspire your imagination.
+          </p>
         </div>
 
         <div class="explore-content">
+          <div class="section-heading">
+            <div>
+              <h2>Explore Our Collection</h2>
+              <p>Discover stories worth reading.</p>
+            </div>
+          </div>
 
-            <div class="section-heading">
-                <div>
-                    <h2>Explore Our Collection</h2>
-                    <p>Discover stories worth reading.</p>
-                </div>
+          <!-- Search and Filter -->
+          <div class="search-filter-container">
+            <div class="search-box">
+              <input
+                type="search"
+                id="search-input"
+                placeholder="Search by book title or author..."
+                aria-label="Search books by title or author"
+              />
             </div>
 
-            <p id="loading">Loading books...</p>
+            <div class="filter-box">
+              <select id="subject-filter" aria-label="Filter books by subject">
+                <option value="">All Subjects</option>
+                <option value="fiction">Fiction</option>
+                <option value="fantasy">Fantasy</option>
+                <option value="science">Science</option>
+                <option value="history">History</option>
+                <option value="romance">Romance</option>
+              </select>
+            </div>
+          </div>
 
-            <p id="error-message"></p>
+          <p id="loading">Loading books...</p>
 
-            <div class="book-grid" id="book-list"></div>
+          <p id="error-message"></p>
 
+          <div class="book-grid" id="book-list"></div>
+
+          <div id="pagination" class="pagination"></div>
+
+          <p id="results-count" class="results-count"></p>
         </div>
+      </section>
+    </main>
 
-    </section>
-</main>
+    <!--Footer-->
 
+    <footer>
+      <p>&copy; 2026 PageNest. All rights reserved.</p>
+      <p>Discover books. Organise your reading journey.</p>
+    </footer>
 
-<!--Footer-->
-
-
-<footer>
-    <p>&copy; 2026 PageNest. All rights reserved.</p>
-    <p>Discover books. Organise your reading journey.</p>
-</footer>
-
-<!--Script.js-->
-<script src="../js/api.js"></script>
-<script src="../js/books.js"></script>
-
-</body>
+    <!--Script.js-->
+    <script src="../js/api.js"></script>
+    <script src="../js/books.js"></script>
+  </body>
 </html>
