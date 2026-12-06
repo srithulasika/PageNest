@@ -68,6 +68,16 @@ function displayBooks(books) {
       card.append(cover);
     }
 
+    const detailsButton = document.createElement("button");
+    detailsButton.textContent = "View Details";
+    detailsButton.classList.add("view-details-btn");
+
+    detailsButton.addEventListener("click", () => {
+      showBookDetails(book);
+    });
+
+    card.append(detailsButton);
+
     bookList.append(card);
   });
 
@@ -192,5 +202,114 @@ document.querySelector("#search-input").addEventListener("input", filterBooks);
 document
   .querySelector("#subject-filter")
   .addEventListener("change", filterBooks);
+
+
+async function showBookDetails(book) {
+    const modal = document.querySelector("#book-modal");
+    const modalDetails = document.querySelector("#modal-book-details");
+
+    modal.hidden = false;
+    modalDetails.textContent = "Loading book details...";
+
+    try {
+        const response = await fetch(
+            `https://openlibrary.org${book.key}.json`
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to load book details");
+        }
+
+        const data = await response.json();
+
+        const description =
+            typeof data.description === "string"
+                ? data.description
+                : data.description?.value || "Description unavailable.";
+
+        modalDetails.innerHTML = "";
+
+        // Book cover
+        const cover = document.createElement("img");
+        cover.classList.add("modal-book-cover");
+        cover.alt = `Cover of ${book.title || "book"}`;
+
+        if (book.cover_i) {
+            cover.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
+        } else {
+            cover.alt = "Book cover unavailable";
+        }
+
+        // Book information container
+        const bookInfo = document.createElement("div");
+        bookInfo.classList.add("modal-book-info");
+
+        const title = document.createElement("h2");
+        title.textContent = book.title || "Unknown Title";
+
+        const author = document.createElement("p");
+        author.classList.add("modal-author");
+        author.textContent = book.author_name?.join(", ") || "Unknown Author";
+
+        const year = document.createElement("p");
+        year.classList.add("modal-year");
+        year.textContent = `First Published: ${book.first_publish_year || "Year unavailable"}`;
+
+        const descriptionHeading = document.createElement("h3");
+        descriptionHeading.textContent = "About This Book";
+
+        const bookDescription = document.createElement("p");
+        bookDescription.classList.add("modal-description");
+        bookDescription.textContent = description;
+
+        bookInfo.append(
+            title,
+            author,
+            year,
+            descriptionHeading,
+            bookDescription
+        );
+
+        
+const addButton = document.createElement("button");
+addButton.classList.add("add-to-list-btn");
+
+const readingList = getReadingList();
+
+const alreadyAdded = readingList.some(
+    (savedBook) => savedBook.key === book.key
+);
+
+if (alreadyAdded) {
+    addButton.textContent = "Already in Reading List";
+    addButton.disabled = true;
+} else {
+    addButton.textContent = "Add to Reading List";
+
+    addButton.addEventListener("click", () => {
+        const isAdded = addToReadingList(book);
+
+        if (isAdded) {
+            addButton.textContent = "Added Successfully!";
+            addButton.disabled = true;
+        }
+    });
+}
+bookInfo.append(addButton);
+
+        modalDetails.append(cover, bookInfo);
+
+    } catch (error) {
+        console.error(error);
+        modalDetails.textContent =
+            "Unable to load book details. Please try again.";
+    }
+}
+
+const modal = document.querySelector("#book-modal");
+
+document.querySelector("#close-modal").addEventListener("click", () => {
+    modal.hidden = true;
+});
 
 loadBooks();
