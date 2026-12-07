@@ -1,139 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/responsive.css">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/responsive.css" />
     <title>PageNest | Discover Books</title>
-</head>
-<body>
-
-    <!--Header-->
+  </head>
+  <body>
+    <!-- Header -->
     <header>
-        <nav>
-            <a href="index.html" class="logo">PageNest</a>
+      <nav>
+        <a href="index.html" class="logo">PageNest</a>
 
-            <ul>
-                <li><a href="index.html" class="active">Home</a></li>
-                 <li><a href="pages/explore.html">Explore Books</a></li>
-                  <li><a href="pages/reading-list.html">My Reading List</a></li>
+        <ul>
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="pages/explore.html">Explore Books</a></li>
+          <li><a href="pages/reading-list.html">My Reading List</a></li>
+        </ul>
 
-            </ul>
-        </nav>
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark Mode
+        </button>
+      </nav>
     </header>
 
-
-<main>
-
-    <!-- Hero Section -->
-    <section class="home-hero">
-
+    <main>
+      <!-- Hero Section -->
+      <section class="home-hero">
         <div class="home-hero-content">
-            <span class="home-label">WELCOME TO PAGENEST</span>
+          <span class="home-label">WELCOME TO PAGENEST</span>
 
-            <h1>
-                Every Book Opens
-                <span>a New World.</span>
-            </h1>
+          <h1>
+            Every Book Opens
+            <span>a New World.</span>
+          </h1>
 
-            <p>
-                Discover wonderful stories, explore inspiring authors,
-                and organise your reading journey — all in one place.
-            </p>
+          <p>
+            Discover wonderful stories, explore inspiring authors, and organise
+            your reading journey — all in one place.
+          </p>
 
-            <a href="pages/explore.html" class="btn-primary">
-                Explore Books →
-            </a>
+          <a href="pages/explore.html" class="btn-primary"> Explore Books → </a>
 
-            <div class="hero-note">
-                <span>Discover.</span>
-                <span>Read.</span>
-                <span>Organise.</span>
-            </div>
+          <div class="hero-note">
+            <span>Discover.</span>
+            <span>Read.</span>
+            <span>Organise.</span>
+          </div>
         </div>
 
         <div class="home-hero-visual">
-            <div class="book-decoration book-one">
-                <span>THE</span>
-                <strong>ART OF<br>READING</strong>
-                <small>Every story matters</small>
-            </div>
+          <div class="book-decoration book-one">
+            <span>THE</span>
+            <strong>ART OF<br />READING</strong>
+            <small>Every story matters</small>
+          </div>
 
-            <div class="book-decoration book-two">
-                <span>YOUR NEXT</span>
-                <strong>GREAT<br>ADVENTURE</strong>
-                <small>Begins here</small>
-            </div>
+          <div class="book-decoration book-two">
+            <span>YOUR NEXT</span>
+            <strong>GREAT<br />ADVENTURE</strong>
+            <small>Begins here</small>
+          </div>
 
-            <div class="visual-caption">
-                A little world between pages
-            </div>
+          <div class="visual-caption">A little world between pages</div>
         </div>
+      </section>
 
-    </section>
-
-
-    <!-- Features Section -->
-    <section class="home-features">
-
+      <!-- Features Section -->
+      <section class="home-features">
         <div class="section-heading">
-            <span class="home-label">YOUR READING COMPANION</span>
-            <h2>Make Every Reading Journey Special</h2>
-            <p>Everything you need to enjoy and organise your books.</p>
+          <span class="home-label">YOUR READING COMPANION</span>
+          <h2>Make Every Reading Journey Special</h2>
+          <p>Everything you need to enjoy and organise your books.</p>
         </div>
 
         <div class="feature-grid">
+          <article class="feature-card">
+            <div class="feature-icon">⌕</div>
+            <h3>Discover Books</h3>
+            <p>
+              Explore a collection of books and discover stories from different
+              authors and subjects.
+            </p>
+          </article>
 
-            <article class="feature-card">
-                <div class="feature-icon">⌕</div>
-                <h3>Discover Books</h3>
-                <p>
-                    Explore a collection of books and discover
-                    stories from different authors and subjects.
-                </p>
-            </article>
+          <article class="feature-card">
+            <div class="feature-icon">♡</div>
+            <h3>Build Your Reading List</h3>
+            <p>
+              Save books you want to read and keep your favourite discoveries
+              organised.
+            </p>
+          </article>
 
-            <article class="feature-card">
-                <div class="feature-icon">♡</div>
-                <h3>Build Your Reading List</h3>
-                <p>
-                    Save books you want to read and keep your
-                    favourite discoveries organised.
-                </p>
-            </article>
-
-            <article class="feature-card">
-                <div class="feature-icon">▤</div>
-                <h3>Track Your Reading</h3>
-                <p>
-                    Organise books as Want to Read, Currently
-                    Reading, or Completed.
-                </p>
-            </article>
-
+          <article class="feature-card">
+            <div class="feature-icon">▤</div>
+            <h3>Track Your Reading</h3>
+            <p>
+              Organise books as Want to Read, Currently Reading, or Completed.
+            </p>
+          </article>
         </div>
+      </section>
 
-    </section>
-
-
-    <!-- Call to Action -->
-    <section class="home-cta">
+      <!-- Call to Action -->
+      <section class="home-cta">
         <h2>Your Next Favourite Story Is Waiting.</h2>
         <p>Start exploring and find a book worth remembering.</p>
-        <a href="pages/explore.html" class="btn-primary">
-            Start Exploring
-        </a>
-    </section>
-
-</main>
+        <a href="pages/explore.html" class="btn-primary"> Start Exploring </a>
+      </section>
+    </main>
 
     <!--Footer-->
-<footer>
-    <p>&copy; 2026 PageNest. All rights reserved.</p>
-    <p>Discover books. Organise your reading journey.</p>
-</footer>
+    <footer>
+      <p>&copy; 2026 PageNest. All rights reserved.</p>
+      <p>Discover books. Organise your reading journey.</p>
+    </footer>
 
-    
-</body>
+    <script src="js/theme.js"></script>
+  </body>
 </html>

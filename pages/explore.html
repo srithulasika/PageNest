@@ -8,7 +8,7 @@
     <title>Explore Books | PageNest</title>
   </head>
   <body>
-    <!--Header-->
+    <!-- Header -->
 
     <header>
       <nav>
@@ -19,6 +19,17 @@
           <li><a href="explore.html" class="active">Explore Books</a></li>
           <li><a href="reading-list.html">My Reading List</a></li>
         </ul>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark Mode
+        </button>
       </nav>
     </header>
 
@@ -74,19 +85,20 @@
 
           <div id="pagination" class="pagination"></div>
 
-<!-- Book Details Modal -->
-<div id="book-modal" class="book-modal" hidden>
-    <div class="book-modal-content">
-        <button id="close-modal" class="close-modal" aria-label="Close modal">
-            &times;
-        </button>
+          <!-- Book Details Modal -->
+          <div id="book-modal" class="book-modal" hidden>
+            <div class="book-modal-content">
+              <button
+                id="close-modal"
+                class="close-modal"
+                aria-label="Close modal"
+              >
+                &times;
+              </button>
 
-        <div id="modal-book-details" class="modal-book-details">
-        </div>
-    </div>
-</div>
-
-
+              <div id="modal-book-details" class="modal-book-details"></div>
+            </div>
+          </div>
 
           <p id="results-count" class="results-count"></p>
         </div>
@@ -104,5 +116,6 @@
     <script src="../js/api.js"></script>
     <script src="../js/storage.js"></script>
     <script src="../js/books.js"></script>
+    <script src="../js/theme.js"></script>
   </body>
 </html>

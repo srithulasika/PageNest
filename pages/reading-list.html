@@ -8,7 +8,8 @@
     <title>My Reading List | PageNest</title>
   </head>
   <body>
-    <!--Header-->
+    <!-- Header -->
+
     <header>
       <nav>
         <a href="../index.html" class="logo">PageNest</a>
@@ -16,8 +17,21 @@
         <ul>
           <li><a href="../index.html">Home</a></li>
           <li><a href="explore.html">Explore Books</a></li>
-          <li><a href="reading-list.html">My Reading List</a></li>
+          <li>
+            <a href="reading-list.html" class="active">My Reading List</a>
+          </li>
         </ul>
+
+        <!-- Theme Toggle -->
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to dark mode"
+          aria-pressed="false"
+        >
+          🌙 Dark Mode
+        </button>
       </nav>
     </header>
 
@@ -37,47 +51,45 @@
         </div>
 
         <!-- Reading Statistics -->
-<section class="reading-statistics">
-    <div class="section-heading">
-        <h2>Your Reading Progress</h2>
-        <p>Track your reading journey with PageNest.</p>
-    </div>
+        <section class="reading-statistics">
+          <div class="section-heading">
+            <h2>Your Reading Progress</h2>
+            <p>Track your reading journey with PageNest.</p>
+          </div>
 
-    <div class="statistics-grid">
+          <div class="statistics-grid">
+            <div class="stat-card">
+              <h3>Total Books</h3>
+              <p id="total-books">0</p>
+            </div>
 
-        <div class="stat-card">
-            <h3>Total Books</h3>
-            <p id="total-books">0</p>
-        </div>
+            <div class="stat-card">
+              <h3>Want to Read</h3>
+              <p id="want-to-read">0</p>
+            </div>
 
-        <div class="stat-card">
-            <h3>Want to Read</h3>
-            <p id="want-to-read">0</p>
-        </div>
+            <div class="stat-card">
+              <h3>Currently Reading</h3>
+              <p id="currently-reading">0</p>
+            </div>
 
-        <div class="stat-card">
-            <h3>Currently Reading</h3>
-            <p id="currently-reading">0</p>
-        </div>
+            <div class="stat-card">
+              <h3>Completed</h3>
+              <p id="completed-books">0</p>
+            </div>
+          </div>
 
-        <div class="stat-card">
-            <h3>Completed</h3>
-            <p id="completed-books">0</p>
-        </div>
+          <div class="progress-section">
+            <div class="progress-heading">
+              <h3>Reading Completion</h3>
+              <p id="progress-percentage">0%</p>
+            </div>
 
-    </div>
-
-    <div class="progress-section">
-        <div class="progress-heading">
-            <h3>Reading Completion</h3>
-            <p id="progress-percentage">0%</p>
-        </div>
-
-        <div class="progress-bar">
-            <div id="progress-fill" class="progress-fill"></div>
-        </div>
-    </div>
-</section>
+            <div class="progress-bar">
+              <div id="progress-fill" class="progress-fill"></div>
+            </div>
+          </div>
+        </section>
 
         <div id="reading-list-container" class="book-grid"></div>
       </section>
@@ -91,5 +103,6 @@
 
     <script src="../js/storage.js"></script>
     <script src="../js/reading-list.js"></script>
+    <script src="../js/theme.js"></script>
   </body>
 </html>
