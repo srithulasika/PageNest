@@ -795,6 +795,40 @@ footer p {
   }
 }
 
+/* Book Subject Badges */
+
+.modal-subjects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    margin-bottom: 20px;
+}
+
+.subject-badge {
+    display: inline-block;
+    padding: 6px 13px;
+    background-color: var(--soft-background);
+    color: var(--primary-color);
+    border: 1px solid var(--surface-border);
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* Reader Recommendation */
+
+.modal-recommendation {
+    background-color: var(--soft-background);
+    color: var(--text-color);
+    border-left: 4px solid var(--primary-color);
+    padding: 14px 18px;
+    margin-top: 10px;
+    border-radius: 6px;
+    line-height: 1.7;
+}
+
 /* Close Button */
 
 .close-modal {
@@ -865,7 +899,9 @@ footer p {
 .modal-book-info h3 {
   color: var(--text-color);
   font-size: 17px;
-  margin-bottom: 10px;
+
+   margin-top: 24px;
+    margin-bottom: 12px;
 }
 
 .modal-book-info .modal-description {
@@ -876,6 +912,11 @@ footer p {
   max-height: 220px;
   overflow-y: auto;
   padding-right: 8px;
+}
+
+.modal-description {
+    margin-bottom: 20px;
+    line-height: 1.7;
 }
 
 /* Add to Reading List Button */

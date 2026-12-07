@@ -203,113 +203,154 @@ document
   .querySelector("#subject-filter")
   .addEventListener("change", filterBooks);
 
-
 async function showBookDetails(book) {
-    const modal = document.querySelector("#book-modal");
-    const modalDetails = document.querySelector("#modal-book-details");
+  const modal = document.querySelector("#book-modal");
+  const modalDetails = document.querySelector("#modal-book-details");
 
-    modal.hidden = false;
-    modalDetails.textContent = "Loading book details...";
+  modal.hidden = false;
+  modalDetails.textContent = "Loading book details...";
 
-    try {
-        const response = await fetch(
-            `https://openlibrary.org${book.key}.json`
-        );
+  try {
+    const response = await fetch(`https://openlibrary.org${book.key}.json`);
 
-        if (!response.ok) {
-            throw new Error("Failed to load book details");
-        }
+    if (!response.ok) {
+      throw new Error("Failed to load book details");
+    }
 
-        const data = await response.json();
+    const data = await response.json();
 
-        const description =
-            typeof data.description === "string"
-                ? data.description
-                : data.description?.value || "Description unavailable.";
+    const description =
+      typeof data.description === "string"
+        ? data.description
+        : data.description?.value || "Description unavailable.";
 
-        modalDetails.innerHTML = "";
+    // Reader recommendation
+    const recommendation = data.excerpts?.find(
+      (item) =>
+        item.comment && item.comment.toLowerCase().includes("recommend"),
+    );
 
-        // Book cover
-        const cover = document.createElement("img");
-        cover.classList.add("modal-book-cover");
-        cover.alt = `Cover of ${book.title || "book"}`;
+    const subjects =
+      book.subject
+        ?.filter(
+          (subject) =>
+            !subject.includes(":") &&
+            !subject.toLowerCase().includes("language materials") &&
+            !subject.includes("(Imaginary place)") &&
+            !subject.toLowerCase().includes("winner"),
+        )
+        .slice(0, 7) || [];
 
-        if (book.cover_i) {
-            cover.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
-        } else {
-            cover.alt = "Book cover unavailable";
-        }
+    modalDetails.innerHTML = "";
 
-        // Book information container
-        const bookInfo = document.createElement("div");
-        bookInfo.classList.add("modal-book-info");
+    // Book cover
+    const cover = document.createElement("img");
+    cover.classList.add("modal-book-cover");
+    cover.alt = `Cover of ${book.title || "book"}`;
 
-        const title = document.createElement("h2");
-        title.textContent = book.title || "Unknown Title";
+    if (book.cover_i) {
+      cover.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
+    } else {
+      cover.alt = "Book cover unavailable";
+    }
 
-        const author = document.createElement("p");
-        author.classList.add("modal-author");
-        author.textContent = book.author_name?.join(", ") || "Unknown Author";
+    // Book information container
+    const bookInfo = document.createElement("div");
+    bookInfo.classList.add("modal-book-info");
 
-        const year = document.createElement("p");
-        year.classList.add("modal-year");
-        year.textContent = `First Published: ${book.first_publish_year || "Year unavailable"}`;
+    const title = document.createElement("h2");
+    title.textContent = book.title || "Unknown Title";
 
-        const descriptionHeading = document.createElement("h3");
-        descriptionHeading.textContent = "About This Book";
+    const author = document.createElement("p");
+    author.classList.add("modal-author");
+    author.textContent = book.author_name?.join(", ") || "Unknown Author";
 
-        const bookDescription = document.createElement("p");
-        bookDescription.classList.add("modal-description");
-        bookDescription.textContent = description;
+    const year = document.createElement("p");
+    year.classList.add("modal-year");
+    year.textContent = `First Published: ${book.first_publish_year || "Year unavailable"}`;
 
-        bookInfo.append(
-            title,
-            author,
-            year,
-            descriptionHeading,
-            bookDescription
-        );
+    const descriptionHeading = document.createElement("h3");
+    descriptionHeading.textContent = "About This Book";
 
-        
-const addButton = document.createElement("button");
-addButton.classList.add("add-to-list-btn");
+    const bookDescription = document.createElement("p");
+    bookDescription.classList.add("modal-description");
+    bookDescription.textContent = description;
 
-const readingList = getReadingList();
+    // Book subjects
+    const subjectsHeading = document.createElement("h3");
+    subjectsHeading.textContent = "Book Subjects";
 
-const alreadyAdded = readingList.some(
-    (savedBook) => savedBook.key === book.key
-);
+    const subjectsContainer = document.createElement("div");
+    subjectsContainer.classList.add("modal-subjects");
 
-if (alreadyAdded) {
-    addButton.textContent = "Already in Reading List";
-    addButton.disabled = true;
-} else {
-    addButton.textContent = "Add to Reading List";
+    subjects.forEach((subject) => {
+      const subjectBadge = document.createElement("span");
 
-    addButton.addEventListener("click", () => {
+      subjectBadge.classList.add("subject-badge");
+      subjectBadge.textContent = subject;
+
+      subjectsContainer.append(subjectBadge);
+    });
+
+    bookInfo.append(
+      title,
+      author,
+      year,
+      descriptionHeading,
+      bookDescription,
+      subjectsHeading,
+      subjectsContainer,
+    );
+
+    // Reader Recommendation
+    if (recommendation) {
+      const recommendationHeading = document.createElement("h3");
+      recommendationHeading.textContent = "Reader Recommendation";
+
+      const recommendationText = document.createElement("p");
+      recommendationText.classList.add("modal-recommendation");
+      recommendationText.textContent = recommendation.comment;
+
+      bookInfo.append(recommendationHeading, recommendationText);
+    }
+
+    const addButton = document.createElement("button");
+    addButton.classList.add("add-to-list-btn");
+
+    const readingList = getReadingList();
+
+    const alreadyAdded = readingList.some(
+      (savedBook) => savedBook.key === book.key,
+    );
+
+    if (alreadyAdded) {
+      addButton.textContent = "Already in Reading List";
+      addButton.disabled = true;
+    } else {
+      addButton.textContent = "Add to Reading List";
+
+      addButton.addEventListener("click", () => {
         const isAdded = addToReadingList(book);
 
         if (isAdded) {
-            addButton.textContent = "Added Successfully!";
-            addButton.disabled = true;
+          addButton.textContent = "Added Successfully!";
+          addButton.disabled = true;
         }
-    });
-}
-bookInfo.append(addButton);
-
-        modalDetails.append(cover, bookInfo);
-
-    } catch (error) {
-        console.error(error);
-        modalDetails.textContent =
-            "Unable to load book details. Please try again.";
+      });
     }
+    bookInfo.append(addButton);
+
+    modalDetails.append(cover, bookInfo);
+  } catch (error) {
+    console.error(error);
+    modalDetails.textContent = "Unable to load book details. Please try again.";
+  }
 }
 
 const modal = document.querySelector("#book-modal");
 
 document.querySelector("#close-modal").addEventListener("click", () => {
-    modal.hidden = true;
+  modal.hidden = true;
 });
 
 loadBooks();
