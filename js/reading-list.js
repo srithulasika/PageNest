@@ -1,16 +1,27 @@
 
+let currentFilter = "All";
+
+// Display Reading List
 function displayReadingList() {
     const readingListContainer = document.querySelector("#reading-list-container");
 
     const readingList = getReadingList();
 
+    // Filter Books
+    const filteredBooks = currentFilter === "All"
+        ? readingList
+        : readingList.filter(
+            (book) => book.status === currentFilter
+        );
+
     readingListContainer.innerHTML = "";
 
-    if (readingList.length === 0) {
+    if (filteredBooks.length === 0) {
         const emptyMessage = document.createElement("p");
 
-        emptyMessage.textContent =
-            "Your reading list is empty. Explore books and add your favorites!";
+        emptyMessage.textContent = readingList.length === 0
+            ? "Your reading list is empty. Explore books and add your favorites!"
+            : `No books found in "${currentFilter}".`;
 
         emptyMessage.classList.add("empty-reading-list");
 
@@ -18,7 +29,7 @@ function displayReadingList() {
         return;
     }
 
-    readingList.forEach((book) => {
+    filteredBooks.forEach((book) => {
         const bookCard = document.createElement("div");
         bookCard.classList.add("book-card");
 
@@ -41,7 +52,6 @@ function displayReadingList() {
             };
 
             bookCard.append(cover);
-
         } else {
             const placeholder = document.createElement("div");
 
@@ -53,7 +63,6 @@ function displayReadingList() {
 
         // Book Title
         const title = document.createElement("h3");
-
         title.textContent = book.title || "Unknown Title";
 
         // Book Author
@@ -98,6 +107,92 @@ function displayReadingList() {
             displayReadingStatistics();
         });
 
+        // Individual Reading Progress
+        if (book.status === "Currently Reading") {
+            const progressSection = document.createElement("div");
+            progressSection.classList.add("book-progress");
+
+            // Total Pages Input
+            const totalPagesInput = document.createElement("input");
+
+            totalPagesInput.type = "number";
+            totalPagesInput.min = "1";
+            totalPagesInput.placeholder = "Total pages";
+            totalPagesInput.value = book.totalPages || "";
+
+            // Completed Pages Input
+            const completedPagesInput = document.createElement("input");
+
+            completedPagesInput.type = "number";
+            completedPagesInput.min = "0";
+            completedPagesInput.placeholder = "Pages completed";
+            completedPagesInput.value = book.completedPages || "";
+
+            // Calculate Progress Percentage
+            const progressPercentage = book.totalPages
+                ? Math.round(
+                    (book.completedPages / book.totalPages) * 100
+                )
+                : 0;
+
+            // Progress Text
+            const progressText = document.createElement("p");
+
+            progressText.textContent =
+                `Reading Progress: ${progressPercentage}%`;
+
+            // Progress Bar
+            const progressBar = document.createElement("div");
+            progressBar.classList.add("book-progress-bar");
+
+            const progressFill = document.createElement("div");
+            progressFill.classList.add("book-progress-fill");
+
+            progressFill.style.width = `${progressPercentage}%`;
+
+            progressBar.append(progressFill);
+
+            // Save Reading Progress
+            function saveProgress() {
+                const totalPages = Number(totalPagesInput.value);
+                const completedPages = Number(completedPagesInput.value);
+
+                if (
+                    !Number.isInteger(totalPages) ||
+                    !Number.isInteger(completedPages) ||
+                    totalPages < 1 ||
+                    completedPages < 0 ||
+                    completedPages > totalPages
+                ) {
+                    alert(
+                        "Please enter valid page numbers. Completed pages cannot exceed total pages."
+                    );
+                    return;
+                }
+
+                updateReadingProgress(
+                    book.key,
+                    totalPages,
+                    completedPages
+                );
+
+                displayReadingList();
+            }
+
+            totalPagesInput.addEventListener("change", saveProgress);
+
+            completedPagesInput.addEventListener("change", saveProgress);
+
+            progressSection.append(
+                totalPagesInput,
+                completedPagesInput,
+                progressText,
+                progressBar
+            );
+
+            bookCard.append(progressSection);
+        }
+
         // Remove Button
         const removeButton = document.createElement("button");
 
@@ -123,6 +218,24 @@ function displayReadingList() {
         readingListContainer.append(bookCard);
     });
 }
+
+
+// Reading List Filter Buttons
+const filterButtons = document.querySelectorAll(".filter-btn");
+
+filterButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+        currentFilter = button.dataset.filter;
+
+        filterButtons.forEach((item) => {
+            item.classList.remove("active");
+        });
+
+        button.classList.add("active");
+
+        displayReadingList();
+    });
+});
 
 
 // Display Reading Statistics

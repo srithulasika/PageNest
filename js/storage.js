@@ -57,3 +57,21 @@ function updateReadingStatus(bookKey, newStatus) {
 
     saveReadingList(updatedList);
 }
+
+function updateReadingProgress(bookKey, totalPages, completedPages) {
+    const readingList = getReadingList();
+
+    const updatedList = readingList.map((book) => {
+        if (book.key === bookKey) {
+            return {
+                ...book,
+                totalPages: totalPages,
+                completedPages: completedPages
+            };
+        }
+
+        return book;
+    });
+
+    saveReadingList(updatedList);
+}
