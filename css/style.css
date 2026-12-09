@@ -29,6 +29,25 @@
   --soft-background: #263449;
 }
 
+/* Dark Theme - Status Messages */
+[data-theme="dark"] #loading:not([hidden]) {
+  background-color: #1e3150;
+  color: #93c5fd;
+  border-color: #34527d;
+}
+
+[data-theme="dark"] #error-message:not(:empty) {
+  background-color: #451f27;
+  color: #fca5a5;
+  border-color: #7f303b;
+}
+
+[data-theme="dark"] .no-books-message {
+  background-color: #49301f;
+  color: #fcd34d;
+  border-color: #754b2c;
+}
+
 /* ========================================
    GLOBAL RESET
 ======================================== */
@@ -635,15 +654,82 @@ footer p {
   width: 220px;
 }
 
+
+/* ========================================
+   EXPLORE PAGE - STATUS MESSAGES
+======================================== */
+
+/* Loading Message */
+#loading:not([hidden]) {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  margin: 20px 0;
+  background-color: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#loading:not([hidden])::before {
+  content: "⏳";
+}
+
+#loading[hidden] {
+  display: none;
+}
+
+/* API Error Message */
+#error-message:not(:empty) {
+  padding: 18px 20px;
+  margin: 20px 0;
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+  border-radius: 12px;
+  font-weight: 600;
+  text-align: center;
+}
+
+#error-message:empty {
+  display: none;
+}
+
+/* No Search Results */
 .no-books-message {
   grid-column: 1 / -1;
   text-align: center;
   padding: 40px 20px;
-  color: var(--text-color);
+  color: #92400e;
   font-size: 16px;
-  background-color: var(--white-color);
+  background-color: #fffbeb;
+  border: 1px solid #fde68a;
   border-radius: 12px;
 }
+
+/* Dark Theme - Status Messages */
+[data-theme="dark"] #loading:not([hidden]) {
+  background-color: #1e3150;
+  color: #93c5fd;
+  border-color: #34527d;
+}
+
+[data-theme="dark"] #error-message:not(:empty) {
+  background-color: #451f27;
+  color: #fca5a5;
+  border-color: #7f303b;
+}
+
+[data-theme="dark"] .no-books-message {
+  background-color: #49301f;
+  color: #fcd34d;
+  border-color: #754b2c;
+}
+
 
 /* Pagination */
 
