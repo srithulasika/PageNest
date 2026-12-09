@@ -1,5 +1,14 @@
 let currentFilter = "All";
 
+function createCoverPlaceholder() {
+  const placeholder = document.createElement("div");
+
+  placeholder.classList.add("book-cover-placeholder");
+  placeholder.textContent = "Cover Unavailable";
+
+  return placeholder;
+}
+
 // Display Reading List
 function displayReadingList() {
   const readingListContainer = document.querySelector(
@@ -44,22 +53,12 @@ function displayReadingList() {
       cover.src = `https://covers.openlibrary.org/b/id/${book.cover_i}-M.jpg`;
 
       cover.onerror = () => {
-        const placeholder = document.createElement("div");
-
-        placeholder.classList.add("book-cover-placeholder");
-        placeholder.textContent = "Cover Unavailable";
-
-        cover.replaceWith(placeholder);
+        cover.replaceWith(createCoverPlaceholder());
       };
 
       bookCard.append(cover);
     } else {
-      const placeholder = document.createElement("div");
-
-      placeholder.classList.add("book-cover-placeholder");
-      placeholder.textContent = "Cover Unavailable";
-
-      bookCard.append(placeholder);
+      bookCard.append(createCoverPlaceholder());
     }
 
     // Book Title
@@ -154,19 +153,48 @@ function displayReadingList() {
 
       // Save Reading Progress
       function saveProgress() {
+        if (totalPagesInput.value.trim() === "") {
+          alert("Please enter the total number of pages.");
+          totalPagesInput.focus();
+          return;
+        }
+
+        if (completedPagesInput.value.trim() === "") {
+          alert("Please enter the number of completed pages.");
+          completedPagesInput.focus();
+          return;
+        }
+
         const totalPages = Number(totalPagesInput.value);
         const completedPages = Number(completedPagesInput.value);
 
-        if (
-          !Number.isInteger(totalPages) ||
-          !Number.isInteger(completedPages) ||
-          totalPages < 1 ||
-          completedPages < 0 ||
-          completedPages > totalPages
-        ) {
-          alert(
-            "Please enter valid page numbers. Completed pages cannot exceed total pages.",
-          );
+        if (!Number.isInteger(totalPages)) {
+          alert("Total pages must be a valid whole number.");
+          totalPagesInput.focus();
+          return;
+        }
+
+        if (totalPages < 1) {
+          alert("Total pages must be at least 1.");
+          totalPagesInput.focus();
+          return;
+        }
+
+        if (!Number.isInteger(completedPages)) {
+          alert("Completed pages must be a valid whole number.");
+          completedPagesInput.focus();
+          return;
+        }
+
+        if (completedPages < 0) {
+          alert("Completed pages cannot be negative.");
+          completedPagesInput.focus();
+          return;
+        }
+
+        if (completedPages > totalPages) {
+          alert("Completed pages cannot exceed total pages.");
+          completedPagesInput.focus();
           return;
         }
 
