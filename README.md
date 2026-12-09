@@ -154,7 +154,21 @@ Book information is retrieved from the [Open Library API](https://openlibrary.or
 
 ## 🧪 Testing
 
-Manual testing and validation are part of the final project review. Detailed test cases and results will be documented in `TESTING.md`.
+PageNest is tested manually across different screen sizes and user interactions.
+
+The test cases cover:
+
+- Book discovery and API loading.
+- Search and subject filtering.
+- Pagination and book details.
+- Reading list management and data persistence.
+- Reading progress validation.
+- Dark and light theme switching.
+- Keyboard accessibility.
+- Responsive layouts.
+- Loading, empty, and error states.
+
+For detailed test steps, expected results, actual results, and test status, refer to [TESTING.md](TESTING.md).
 
 ## 🚀 Future Improvements
 
