@@ -2,6 +2,7 @@ let allBooks = [];
 let currentBooks = [];
 let currentPage = 1;
 const booksPerPage = 12;
+let previousFocusElement = null;
 
 function displayBooks(books) {
   const bookList = document.querySelector("#book-list");
@@ -205,7 +206,15 @@ document
 
 async function showBookDetails(book) {
   const modal = document.querySelector("#book-modal");
+  const modalContent = document.querySelector(".book-modal-content");
   const modalDetails = document.querySelector("#modal-book-details");
+
+  previousFocusElement = document.activeElement;
+
+  modal.hidden = false;
+  modalContent.focus();
+
+  modalDetails.textContent = "Loading book details...";
 
   modal.hidden = false;
   modalDetails.textContent = "Loading book details...";
@@ -259,6 +268,7 @@ async function showBookDetails(book) {
     bookInfo.classList.add("modal-book-info");
 
     const title = document.createElement("h2");
+    title.id = "modal-title";
     title.textContent = book.title || "Unknown Title";
 
     const author = document.createElement("p");
@@ -348,9 +358,56 @@ async function showBookDetails(book) {
 }
 
 const modal = document.querySelector("#book-modal");
+const modalContent = document.querySelector(".book-modal-content");
 
-document.querySelector("#close-modal").addEventListener("click", () => {
+function closeBookModal() {
   modal.hidden = true;
+
+  if (previousFocusElement) {
+    previousFocusElement.focus();
+  }
+}
+
+document
+  .querySelector("#close-modal")
+  .addEventListener("click", closeBookModal);
+
+modal.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") {
+    event.preventDefault();
+    closeBookModal();
+    return;
+  }
+
+  if (event.key === "Tab") {
+    const focusableElements = modal.querySelectorAll(
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])',
+    );
+
+    const firstElement = focusableElements[0];
+    const lastElement = focusableElements[focusableElements.length - 1];
+
+    if (!firstElement) {
+      event.preventDefault();
+      modalContent.focus();
+      return;
+    }
+
+    if (
+      event.shiftKey &&
+      (document.activeElement === firstElement ||
+        document.activeElement === modalContent)
+    ) {
+      event.preventDefault();
+      lastElement.focus();
+    } else if (
+      !event.shiftKey &&
+      document.activeElement === lastElement
+    ) {
+      event.preventDefault();
+      firstElement.focus();
+    }
+  }
 });
 
 loadBooks();

@@ -86,9 +86,17 @@
           <div id="pagination" class="pagination"></div>
 
           <!-- Book Details Modal -->
-          <div id="book-modal" class="book-modal" hidden>
-            <div class="book-modal-content">
+          <div
+            id="book-modal"
+            class="book-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+            hidden
+          >
+            <div class="book-modal-content" tabindex="-1">
               <button
+                type="button"
                 id="close-modal"
                 class="close-modal"
                 aria-label="Close modal"
