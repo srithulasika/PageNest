@@ -1,6 +1,6 @@
-/* ========================================
+/*
    CSS VARIABLES
-======================================== */
+ */
 
 :root {
   --primary-color: #3d5a80;
@@ -48,9 +48,9 @@
   border-color: #754b2c;
 }
 
-/* ========================================
+/* 
    GLOBAL RESET
-======================================== */
+*/
 
 * {
   margin: 0;
@@ -81,9 +81,9 @@ ul {
   list-style: none;
 }
 
-/* ========================================
+/* 
    NAVBAR
-======================================== */
+ */
 
 header {
   position: sticky;
@@ -163,9 +163,9 @@ nav ul li a.active {
   outline-offset: 3px;
 }
 
-/* ========================================
+/* 
    FOOTER
-======================================== */
+ */
 
 footer {
   background-color: var(--primary-color);
@@ -180,9 +180,9 @@ footer p {
   font-size: 14px;
 }
 
-/* ========================================
+/* 
    PRIMARY BUTTON
-======================================== */
+ */
 
 .btn-primary {
   display: inline-block;
@@ -201,9 +201,9 @@ footer p {
   transform: translateY(-3px);
 }
 
-/* ========================================
+/* 
    SHARED SECTION HEADING
-======================================== */
+*/
 
 .section-heading {
   text-align: center;
@@ -221,9 +221,9 @@ footer p {
   opacity: 0.75;
 }
 
-/* ========================================
+/* 
    SHARED BOOK GRID
-======================================== */
+ */
 
 .book-grid {
   display: grid;
@@ -231,9 +231,9 @@ footer p {
   gap: 25px;
 }
 
-/* ========================================
+/* 
    HOME PAGE - HERO SECTION
-======================================== */
+ */
 
 .home-hero {
   min-height: 520px;
@@ -307,9 +307,9 @@ footer p {
   color: var(--secondary-color);
 }
 
-/* ========================================
+/* 
    HOME PAGE - DECORATIVE BOOK SHOWCASE
-======================================== */
+ */
 
 .home-hero-visual {
   min-height: 330px;
@@ -364,9 +364,9 @@ footer p {
   font-style: italic;
 }
 
-/* ========================================
+/* 
    HOME PAGE - FEATURES
-======================================== */
+*/
 
 .home-features {
   padding: 75px 8%;
@@ -429,9 +429,9 @@ footer p {
   line-height: 1.8;
 }
 
-/* ========================================
+/* 
    HOME PAGE - CALL TO ACTION
-======================================== */
+*/
 
 .home-cta {
   margin: 20px 8% 70px;
@@ -456,9 +456,9 @@ footer p {
   border-radius: 8px;
 }
 
-/* ========================================
+/* 
    EXPLORE PAGE
-======================================== */
+ */
 
 .explore-section {
   padding: 50px 8% 70px;
@@ -518,9 +518,9 @@ footer p {
   color: var(--muted-text);
 }
 
-/* ========================================
+/* 
    EXPLORE PAGE - BOOK CARDS
-======================================== */
+ */
 
 .explore-content .book-grid {
   display: grid;
@@ -655,9 +655,9 @@ footer p {
 }
 
 
-/* ========================================
+/* 
    EXPLORE PAGE - STATUS MESSAGES
-======================================== */
+ */
 
 /* Loading Message */
 #loading:not([hidden]) {
@@ -778,9 +778,9 @@ footer p {
   margin: 15px 0 35px;
 }
 
-/* ========================================
+/* 
    READING LIST HERO
-======================================== */
+ */
 
 .reading-list-hero {
   text-align: center;
@@ -807,8 +807,10 @@ footer p {
 }
 
 .reading-list-content {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
+  padding: 0 30px;
 }
 
 .reading-list-content .section-heading {
@@ -1184,13 +1186,15 @@ footer p {
   text-align: center;
 }
 
-/* =================================
+/* 
    READING STATISTICS
-================================= */
+ */
 
 .reading-statistics {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto 50px;
+  padding: 0 30px;
 }
 
 .reading-statistics .section-heading {
@@ -1435,9 +1439,9 @@ footer p {
     border-color: var(--primary-color);
 }
 
-/* ========================================
+/* 
    INDIVIDUAL READING PROGRESS
-======================================== */
+ */
 
 .book-progress {
     margin: 18px 0;
