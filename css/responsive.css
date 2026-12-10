@@ -77,9 +77,9 @@
   }
 }
 
-/* ========================================
+/* 
    MOBILE RESPONSIVE STYLES
-======================================== */
+ */
 
 @media (max-width: 480px) {
   /* Navbar */
@@ -304,3 +304,13 @@
         font-size: 15px;
     }
 }
+
+
+/* Reading List Mobile Spacing */
+
+@media (max-width: 480px) {
+  .reading-list-content {
+    padding: 0 5%;
+  }
+}
+
