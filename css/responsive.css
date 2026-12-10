@@ -306,9 +306,9 @@
 }
 
 
-/* Reading List Mobile Spacing */
+/* Reading List Responsive Spacing */
 
-@media (max-width: 480px) {
+@media (max-width: 768px) {
   .reading-list-content {
     padding: 0 5%;
   }
