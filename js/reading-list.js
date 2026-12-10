@@ -113,6 +113,11 @@ function displayReadingList() {
       const progressSection = document.createElement("div");
       progressSection.classList.add("book-progress");
 
+      const progressInstruction = document.createElement("p");
+      progressInstruction.textContent =
+        "Update your progress by pressing Enter or clicking outside.";
+      progressInstruction.classList.add("progress-instruction");
+
       // Total Pages Input
       const totalPagesInput = document.createElement("input");
 
@@ -157,16 +162,18 @@ function displayReadingList() {
         const totalPages = Number(totalPagesInput.value);
         const completedPages = Number(completedPagesInput.value);
 
-        if (
-          !Number.isInteger(totalPages) ||
-          !Number.isInteger(completedPages) ||
-          totalPages < 1 ||
-          completedPages < 0 ||
-          completedPages > totalPages
-        ) {
-          alert(
-            "Please enter valid page numbers. Completed pages cannot exceed total pages.",
-          );
+        if (!Number.isInteger(totalPages) || totalPages < 1) {
+          alert("Total pages must be at least 1.");
+          return;
+        }
+
+        if (!Number.isInteger(completedPages) || completedPages < 0) {
+          alert("Completed pages cannot be negative.");
+          return;
+        }
+
+        if (completedPages > totalPages) {
+          alert("Completed pages cannot exceed total pages.");
           return;
         }
 
@@ -180,6 +187,7 @@ function displayReadingList() {
       completedPagesInput.addEventListener("change", saveProgress);
 
       progressSection.append(
+        progressInstruction,
         totalPagesInput,
         completedPagesInput,
         progressText,
