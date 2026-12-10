@@ -3,7 +3,12 @@ const STORAGE_KEY = "pagenest-reading-list";
 function getReadingList() {
     const savedBooks = localStorage.getItem(STORAGE_KEY);
 
-    return savedBooks ? JSON.parse(savedBooks) : [];
+    try {
+        return savedBooks ? JSON.parse(savedBooks) : [];
+    } catch (error) {
+        console.error("Unable to read saved reading list:", error);
+        return [];
+    }
 }
 
 function saveReadingList(books) {
