@@ -4,47 +4,114 @@
 
 PageNest is a responsive book discovery and reading-list management web application designed for book lovers.
 
-Explore books, search by title or author, filter by subject, view detailed book information, and organise your personal reading collection into three categories: Want to Read, Currently Reading, and Completed.
+It helps users discover books, search by title or author, filter books by subject, view detailed book information, and organise their personal reading collection.
 
-**Live Demo:** https://srithulasika.github.io/PageNest/
+Users can manage their books using three reading statuses: **Want to Read**, **Currently Reading**, and **Completed**. They can also track individual reading progress and view their overall reading statistics.
+
+---
+
+## 🌐 Live Demo
+
+[Visit PageNest](https://srithulasika.github.io/PageNest/)
+
+## 📂 GitHub Repository
+
+[View PageNest Source Code](https://github.com/srithulasika/PageNest)
+
+## 🎥 Project Demonstration
+
+Watch the PageNest project demonstration video:
+
+[Watch PageNest Project Demonstration](https://drive.google.com/file/d/1K1lzA0mL9d0KE4ONXR32EndM6U7G_5Ty/view?usp=sharing)
+
+---
+
+## 📸 Screenshots
+
+### Desktop View
+
+| Home Page | Explore Page | Reading List |
+|---|---|---|
+| ![Desktop Home](screenshots/desktop-home.png) | ![Desktop Explore](screenshots/desktop-explore.png) | ![Desktop Reading List](screenshots/desktop-reading-list.png) |
+
+### Tablet View
+
+| Home Page | Explore Page | Reading List |
+|---|---|---|
+| ![Tablet Home](screenshots/tablet-home.png) | ![Tablet Explore](screenshots/tablet-explore.png) | ![Tablet Reading List](screenshots/tablet-reading-list.png) |
+
+### Mobile View
+
+| Home Page | Explore Page | Reading List |
+|---|---|---|
+| ![Mobile Home](screenshots/mobile-home.png) | ![Mobile Explore](screenshots/mobile-explore.png) | ![Mobile Reading List](screenshots/mobile-reading-list.png) |
+
+---
 
 ## ✨ Features
 
-- **Book Discovery:** Fetch and display books using the Open Library API.
-- **Search Books:** Search for books by title or author.
-- **Subject Filtering:** Filter books based on different subjects.
-- **Pagination:** Browse book results across multiple pages.
-- **Book Details:** View available book information, descriptions, subjects, and reader recommendations.
-- **Reading List Management:** Add and remove books from your personal reading list.
-- **Reading Status:** Organise books into Want to Read, Currently Reading, and Completed.
-- **Reading List Filters:** Filter your saved books by reading status.
-- **Reading Progress Tracking:** Record completed pages and track individual book progress.
-- **Reading Statistics:** Track total books, reading categories, and overall completion percentage.
-- **Dark and Light Mode:** Switch between themes for a comfortable reading experience.
-- **Data Persistence:** Save reading-list information using browser localStorage.
-- **Responsive Design:** Enjoy a consistent experience across mobile, tablet, and desktop devices.
+### 📖 Book Discovery
 
-## 🎯 Problem Statement
+- Browse books using the Open Library API.
+- Search books by title or author.
+- Filter books by subject.
+- Navigate through books using pagination.
+- View detailed book information in a modal.
+- Display a fallback when a book cover is unavailable.
 
-Book lovers often struggle to discover books that match their interests and organise their reading lists. They may lose track of books they want to read, are currently reading, or have already completed.
+### 📚 Reading List Management
 
-PageNest provides a single platform to discover books and manage personal reading progress.
+- Add books to a personal reading list.
+- Prevent duplicate books from being added.
+- Remove books from the reading list.
+- Organise books using three reading statuses:
+  - Want to Read
+  - Currently Reading
+  - Completed
+- Filter the reading list by reading status.
 
-## 🛠️ Technologies Used
+### 📊 Reading Progress Tracker
 
-- HTML5
-- CSS3
-- JavaScript (ES6+)
-- Open Library API
-- Browser localStorage
-- Git and GitHub
+- Enter the total number of pages in a book.
+- Update completed pages while reading.
+- View individual book reading progress.
+- Track overall reading statistics.
+- View completion percentage and progress bar.
+- Validate reading progress inputs with specific error messages.
 
-## 📁 Project Structure
+### 🎨 User Experience
+
+- Responsive design for desktop, tablet, and mobile devices.
+- Dark and light theme toggle.
+- Save theme preference using localStorage.
+- Loading, empty, and error states.
+- Keyboard-accessible book details modal.
+- Custom SVG favicon.
+
+---
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| HTML5 | Web page structure |
+| CSS3 | Styling and responsive layouts |
+| JavaScript (ES6+) | Application functionality |
+| Open Library API | Book data retrieval |
+| localStorage | Store reading-list data and theme preference |
+| Git | Version control |
+| GitHub | Source code management |
+| GitHub Pages | Project deployment |
+
+---
+
+## 📁 Folder Structure
 
 ```text
-PageNest/
+pagenest/
 │
 ├── index.html
+├── favicon.svg
 │
 ├── pages/
 │   ├── explore.html
@@ -57,8 +124,8 @@ PageNest/
 ├── js/
 │   ├── api.js
 │   ├── books.js
-│   ├── storage.js
 │   ├── reading-list.js
+│   ├── storage.js
 │   └── theme.js
 │
 ├── screenshots/
@@ -70,124 +137,191 @@ PageNest/
 │   ├── tablet-reading-list.png
 │   ├── mobile-home.png
 │   ├── mobile-explore.png
-│   └── mobile-reading-list.png
+│   ├── mobile-reading-list.png
+│   │
+│   └── lighthouse/
+│       ├── lighthouse-scores.png
+│       ├── lighthouse-performance.png
+│       ├── lighthouse-accessibility.png
+│       └── lighthouse-report.html
 │
+├── .gitignore
 ├── README.md
-└── .gitignore
+├── TESTING.md
+├── BUGS.md
+└── TODO.md
 ```
 
-## 🚀 Getting Started
+---
+
+## 🚀 How to Run the Project
 
 ### Prerequisites
 
 - A modern web browser.
-- Visual Studio Code (recommended).
-- Live Server extension (recommended).
+- Visual Studio Code or another code editor.
+- Git (optional, for cloning the repository).
+- Live Server extension in Visual Studio Code.
 
-### Run Locally
+### Installation Steps
 
-1. Clone the repository:
+**1. Clone the repository**
 
-   ```bash
-   git clone https://github.com/srithulasika/PageNest.git
-   ```
+```bash
+git clone https://github.com/srithulasika/PageNest.git
+```
 
-2. Open the project folder in Visual Studio Code.
+**2. Navigate to the project directory**
 
-3. Open `index.html` using the Live Server extension.
+```bash
+cd PageNest
+```
 
-4. Explore books and start managing your reading list!
+**3. Open the project in Visual Studio Code**
 
-## 📸 Screenshots
+```bash
+code .
+```
 
-### Desktop View (1200px)
+**4. Run the application**
 
-**Home Page**
+Open `index.html` using the Live Server extension.
 
-![PageNest Desktop Home](screenshots/desktop-home.png)
+**5. Explore PageNest**
 
-**Explore Page**
+The application will open in your browser. You can explore books, manage your reading list, and track your reading progress.
 
-![PageNest Desktop Explore](screenshots/desktop-explore.png)
+---
 
-**Reading List**
+## 🔗 API Reference
 
-![PageNest Desktop Reading List](screenshots/desktop-reading-list.png)
+PageNest uses the **Open Library Search API** to retrieve book information.
 
-### Tablet View (768px)
+**API endpoint:**
 
-**Home Page**
+[Open Library Search API](https://openlibrary.org/search.json)
 
-![PageNest Tablet Home](screenshots/tablet-home.png)
+The application uses available book information such as:
 
-**Explore Page**
+- Book title.
+- Author name.
+- First publication year.
+- Book cover.
+- Subject.
+- Work key.
 
-![PageNest Tablet Explore](screenshots/tablet-explore.png)
+Book descriptions and additional details are retrieved when available.
 
-**Reading List**
+**Note:** Book information depends on the availability and accuracy of data provided by Open Library.
 
-![PageNest Tablet Reading List](screenshots/tablet-reading-list.png)
-
-### Mobile View (360px)
-
-**Home Page**
-
-![PageNest Mobile Home](screenshots/mobile-home.png)
-
-**Explore Page**
-
-![PageNest Mobile Explore](screenshots/mobile-explore.png)
-
-**Reading List**
-
-![PageNest Mobile Reading List](screenshots/mobile-reading-list.png)
+---
 
 ## 💾 Data Storage
 
-PageNest uses browser localStorage to save reading-list information, including saved books, reading statuses, and reading progress.
+PageNest uses the browser's `localStorage` to save:
 
-Saved information remains available after refreshing the page. The data is stored locally in the user's browser.
+- Personal reading-list information.
+- Reading statuses.
+- Individual reading progress.
+- Theme preference.
 
-## 📚 API Reference
+This allows users to retain their saved information when they revisit the application in the same browser.
 
-Book information is retrieved from the [Open Library API](https://openlibrary.org/developers/api).
+Reading-list data and theme preferences are stored locally in the user's browser. They are not synchronised across different browsers or devices.
+
+---
 
 ## 🧪 Testing
 
-PageNest is tested manually across different screen sizes and user interactions.
+PageNest was tested manually to verify its functionality, usability, accessibility, error handling, and responsiveness.
 
-The test cases cover:
+A total of **17 test cases** were documented and passed.
 
-- Book discovery and API loading.
-- Search and subject filtering.
-- Pagination and book details.
-- Reading list management and data persistence.
-- Reading progress validation.
-- Dark and light theme switching.
+Testing covered:
+
+- Home page loading.
+- Book data retrieval from the API.
+- Search by title and author.
+- No-results handling.
+- Subject filtering.
+- Pagination.
+- Book details modal.
+- API error handling.
+- Adding and removing books.
+- Reading status updates.
+- Reading list filtering.
+- Individual reading progress tracking.
+- Validation of invalid reading progress values.
+- Dark and light theme functionality.
 - Keyboard accessibility.
-- Responsive layouts.
-- Loading, empty, and error states.
+- Responsive layouts at 360px, 768px, and 1200px.
+- Favicon loading on all pages.
 
-For detailed test steps, expected results, actual results, and test status, refer to [TESTING.md](TESTING.md).
+The live application was also verified on a physical mobile phone.
 
-## 🚀 Future Improvements
+For detailed test cases and results, see [TESTING.md](TESTING.md).
 
-- Monthly reading goals.
+---
+
+## 🚦 Lighthouse Audit
+
+PageNest was audited using Google Chrome Lighthouse.
+
+| Category | Score |
+|---|---:|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best Practices | 100 |
+
+The initial audit identified a missing favicon resource that resulted in a 404 error.
+
+To resolve the issue:
+
+- Created a custom SVG favicon using the PageNest colour palette.
+- Added the favicon reference to `index.html`.
+- Added the correct relative favicon paths to `pages/explore.html` and `pages/reading-list.html`.
+- Committed and pushed the changes to GitHub.
+
+After fixing the issue, the Lighthouse audit was performed again, achieving a score of **100 in all three categories**.
+
+Screenshots and the complete Lighthouse report are available in the `screenshots/lighthouse/` folder.
+
+---
+
+## 🐞 Bug Tracking
+
+Identified bugs, their severity, fixes, and retesting results are documented in [BUGS.md](BUGS.md).
+
+The application also handles Open Library data limitations, including unavailable book covers, missing descriptions, and searches without matching results.
+
+---
+
+## 🔮 Future Improvements
+
+Possible enhancements for future versions:
+
 - User authentication.
 - Cloud-based reading-list synchronisation.
+- Monthly reading goals.
+- Reading reminders.
+- Additional book discovery options.
+
+---
 
 ## 📌 Project Status
 
-**Core features implemented and deployed successfully.**
+**Version 1.0 – Core MVP features implemented, tested, and deployed.**
 
-PageNest is hosted on GitHub Pages. Final testing and documentation improvements are in progress.
+PageNest is a completed frontend web application deployed using GitHub Pages. Its core functionality, reading-list management, reading progress tracking, validation, accessibility, and responsive layouts have been implemented and manually tested.
+
+The project demonstration video is also available in the Project Demonstration section above.
+
+---
 
 ## 👩‍💻 Author
 
 **Sri Thulasika**
 
-GitHub: [@srithulasika](https://github.com/srithulasika)
+- GitHub: [srithulasika](https://github.com/srithulasika)
 
 ---
-
-*PageNest – Discover books. Organise your reading journey.*
