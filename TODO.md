@@ -180,8 +180,10 @@ It allows users to discover books, search by title or author, filter books by su
 - [x] Add project demonstration video link.
 - [x] Create `TESTING.md`.
 - [x] Create `BUGS.md`.
-- [ ] Complete final documentation verification.
-- [ ] Commit final documentation changes to GitHub.
+- [x] Complete final documentation verification.
+- [x] Commit and push README.md, BUGS.md, and TESTING.md.
+- [x] Update TODO.md with final project and submission status.
+- [x] Commit and push the updated TODO.md.
 
 ---
 
@@ -221,20 +223,22 @@ It allows users to discover books, search by title or author, filter books by su
 - [x] Complete Lighthouse audit.
 - [x] Save Lighthouse audit evidence.
 - [x] Commit Lighthouse evidence to GitHub.
-- [ ] Complete final README.md and TODO.md verification.
-- [ ] Commit final documentation changes.
+- [x] Complete final README.md, BUGS.md, TESTING.md, and TODO.md verification.
+- [x] Commit and push final project documentation.
 
 ### 13.3 Project Status
 
 All planned MVP features are implemented and tested. The application is deployed, and the project demonstration has been recorded and uploaded.
 
-The remaining work focuses on committing the final documentation, creating the `v1.0` Git tag, and capturing GitHub repository proof.
+The final project documentation has been committed and pushed. The `v1.0` Git tag has also been created, pushed, and verified on GitHub.
+
+The Day 18 repository evidence and submission folder have been prepared.
 
 ### 13.4 Final Priorities
 
-1. **Finalise documentation:** Verify README.md, BUGS.md, TESTING.md, and TODO.md.
-2. **GitHub repository proof:** Commit final documentation, create and push the `v1.0` tag, and capture repository evidence.
-3. **Final submission:** Verify the demonstration video link and prepare the final submission evidence.
+1. **Documentation:** Completed and pushed to GitHub.
+2. **GitHub repository proof:** Completed – README, commit history, and `v1.0` tag screenshots captured.
+3. **Final submission:** Completed – Day 18 submission evidence organised.
 
 ---
 
@@ -242,11 +246,15 @@ The remaining work focuses on committing the final documentation, creating the `
 
 ### Q6 – GitHub Repository Proof
 
-- [ ] Capture final GitHub repository screenshot.
 - [x] Verify at least 10 commits across project days.
-- [ ] Create Git tag `v1.0`.
-- [ ] Push the tag to GitHub.
-- [ ] Verify the tag appears in the repository.
+- [x] Create the annotated Git tag `v1.0`.
+- [x] Push the `v1.0` tag to GitHub.
+- [x] Verify the tag appears in the GitHub repository.
+- [x] Capture the GitHub README screenshot.
+- [x] Capture the GitHub commit history screenshot.
+- [x] Capture the GitHub `v1.0` tag screenshot.
+
+**Evidence Location:** Day 18 tasks folder.
 
 ### Q7 – Lighthouse Audit
 
@@ -286,8 +294,9 @@ The remaining work focuses on committing the final documentation, creating the `
 
 - [x] Complete project demonstration recording.
 - [x] Add demonstration link to README.md.
-- [ ] Complete all required submission evidence.
-- [ ] Prepare final Day 18 submission folder.
+- [x] Capture GitHub repository proof screenshots.
+- [x] Organise all required submission evidence.
+- [x] Prepare the final Day 18 submission folder.
 
 ---
 
@@ -306,18 +315,22 @@ The remaining work focuses on committing the final documentation, creating the `
 
 - [x] Deploy project using GitHub Pages.
 - [x] Push latest favicon fix.
-- [ ] Verify all final documentation and evidence are committed.
+- [x] Commit and push final README.md, BUGS.md, and TESTING.md.
 - [x] Verify at least 10 commits across project days.
-- [ ] Create and push `v1.0`.
-- [ ] Verify the `v1.0` tag on GitHub.
-- [ ] Capture final GitHub repository proof.
+- [x] Create and push `v1.0`.
+- [x] Verify the `v1.0` tag on GitHub.
+- [x] Capture GitHub README screenshot.
+- [x] Capture GitHub commit history screenshot.
+- [x] Capture GitHub `v1.0` tag screenshot.
+- [x] Update and commit the final TODO.md.
 
 ### Submission
 
 - [x] Complete project demonstration recording.
 - [x] Add demonstration link to README.md.
-- [ ] Complete all required submission evidence.
-- [ ] Prepare final Day 18 submission folder.
+- [x] Capture GitHub repository proof.
+- [x] Organise all required submission evidence.
+- [x] Prepare final Day 18 submission folder.
 
 ---
 
@@ -343,10 +356,11 @@ These features are outside the current MVP scope and may be considered for futur
 | Technologies | HTML, CSS, JavaScript |
 | API | Open Library API |
 | Data Storage | localStorage |
-| Version | 1.0 (planned Git release tag) |
+| Version | 1.0 |
+| Git Tag | v1.0 (created, pushed, and verified) |
 | Deployment | GitHub Pages |
 | Development Status | MVP completed, tested, and deployed |
 
 ---
 
-**Note:** A task should be marked as completed only after it has been verified. For development tasks, this means the feature works, has been tested in the browser, and has been pushed to GitHub. Final release and submission tasks should be marked complete only after their respective steps are verified.
+**Note:** All planned MVP and Day 18 submission tasks have been completed. Future improvements are intentionally left unchecked because they are outside the current project scope.
