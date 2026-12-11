@@ -159,21 +159,48 @@ function displayReadingList() {
 
       // Save Reading Progress
       function saveProgress() {
-        const totalPages = Number(totalPagesInput.value);
-        const completedPages = Number(completedPagesInput.value);
-
-        if (!Number.isInteger(totalPages) || totalPages < 1) {
-          alert("Total pages must be at least 1.");
+        if (totalPagesInput.value.trim() === "") {
+          alert("Please enter the total number of pages.");
+          totalPagesInput.focus();
           return;
         }
 
-        if (!Number.isInteger(completedPages) || completedPages < 0) {
+        if (completedPagesInput.value.trim() === "") {
+          alert("Please enter the number of completed pages.");
+          completedPagesInput.focus();
+          return;
+        }
+
+        const totalPages = Number(totalPagesInput.value);
+        const completedPages = Number(completedPagesInput.value);
+
+        if (!Number.isInteger(totalPages)) {
+          alert("Total pages must be a valid whole number.");
+          totalPagesInput.focus();
+          return;
+        }
+
+        if (totalPages < 1) {
+          alert("Total pages must be at least 1.");
+          totalPagesInput.focus();
+          return;
+        }
+
+        if (!Number.isInteger(completedPages)) {
+          alert("Completed pages must be a valid whole number.");
+          completedPagesInput.focus();
+          return;
+        }
+
+        if (completedPages < 0) {
           alert("Completed pages cannot be negative.");
+          completedPagesInput.focus();
           return;
         }
 
         if (completedPages > totalPages) {
           alert("Completed pages cannot exceed total pages.");
+          completedPagesInput.focus();
           return;
         }
 
@@ -183,7 +210,6 @@ function displayReadingList() {
       }
 
       totalPagesInput.addEventListener("change", saveProgress);
-
       completedPagesInput.addEventListener("change", saveProgress);
 
       progressSection.append(
